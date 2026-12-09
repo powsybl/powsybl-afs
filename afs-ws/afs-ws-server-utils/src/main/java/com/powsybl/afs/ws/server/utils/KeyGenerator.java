@@ -10,7 +10,10 @@ import java.security.Key;
 
 /**
  * @author Ali Tahanout {@literal <ali.tahanout at rte-france.com>}
+ * @deprecated This interface is not useful anymore, and will be removed (see {@link JwtTokenNeededFilter}).
  */
+@SuppressWarnings("removal")
+@Deprecated(since = "7.3.1", forRemoval = true)
 public interface KeyGenerator {
 
     Key generateKey();

@@ -27,9 +27,13 @@ import java.security.Key;
 
 /**
  * @author Ali Tahanout {@literal <ali.tahanout at rte-france.com>}
+ * @deprecated This filter is not working and will be removed soon: this filter is non-functional. You MUST secure your
+ * endpoints with your own framework.
  */
+@Deprecated(since = "7.3.1", forRemoval = true)
 @Provider
 @JwtTokenNeeded
+@SuppressWarnings("removal")
 @Priority(Priorities.AUTHENTICATION)
 public class JwtTokenNeededFilter implements ContainerRequestFilter {
 

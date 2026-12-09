@@ -11,6 +11,8 @@ import com.powsybl.afs.ext.base.ProjectCase;
 import com.powsybl.afs.ext.base.ScriptType;
 import com.powsybl.afs.ws.server.utils.AppDataBean;
 import com.powsybl.afs.ws.server.utils.JwtTokenNeeded;
+import com.powsybl.afs.ws.server.utils.SecurityConfig;
+import com.powsybl.commons.config.PlatformConfig;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.serde.NetworkSerDe;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -20,6 +22,8 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.StreamingOutput;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * @author Geoffroy Jamgotchian {@literal <geoffroy.jamgotchian at rte-france.com>}
@@ -30,8 +34,20 @@ import jakarta.ws.rs.core.StreamingOutput;
 @JwtTokenNeeded
 public class NetworkCacheServer {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(NetworkCacheServer.class);
+    private final SecurityConfig securityConfig;
+
+    private final AppDataBean appDataBean;
+
     @Inject
-    private AppDataBean appDataBean;
+    public NetworkCacheServer(AppDataBean appDataBean) {
+        this(SecurityConfig.load(PlatformConfig.defaultConfig()), appDataBean);
+    }
+
+    NetworkCacheServer(SecurityConfig securityConfig, AppDataBean appDataBean) {
+        this.securityConfig = securityConfig;
+        this.appDataBean = appDataBean;
+    }
 
     @GET
     @Produces(MediaType.APPLICATION_XML)
@@ -52,9 +68,14 @@ public class NetworkCacheServer {
                                  @PathParam("nodeId") String nodeId,
                                  @QueryParam("scriptType") ScriptType scriptType,
                                  String scriptContent) {
-        String resultJson = appDataBean.getProjectFile(fileSystemName, nodeId, ProjectFile.class, ProjectCase.class)
-                .queryNetwork(scriptType, scriptContent);
-        return Response.ok(resultJson).build();
+        if (securityConfig.isAllowGroovyScriptsEvaluation()) {
+            String resultJson = appDataBean.getProjectFile(fileSystemName, nodeId, ProjectFile.class, ProjectCase.class)
+                    .queryNetwork(scriptType, scriptContent);
+            return Response.ok(resultJson).build();
+        } else {
+            LOGGER.warn("Groovy scripts execution is disabled (`allow-groovy-scripts-evaluation` settings absent or set to false)");
+            return Response.status(Response.Status.FORBIDDEN).build();
+        }
     }
 
     @DELETE
