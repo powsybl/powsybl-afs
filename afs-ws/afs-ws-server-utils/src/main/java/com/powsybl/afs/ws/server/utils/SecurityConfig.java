@@ -33,6 +33,7 @@ public class SecurityConfig {
         return tokenValidity;
     }
 
+    @SuppressWarnings("removal")
     public static SecurityConfig load(PlatformConfig platformConfig) {
         Objects.requireNonNull(platformConfig);
 
