@@ -22,9 +22,7 @@ public class SecurityConfig {
     private static final boolean DEFAULT_SKIP_TOKEN_VALIDITY_CHECK = false;
     private static final boolean DEFAULT_ALLOW_GROOVY_SCRIPTS_EVALUATION = false;
 
-    @Deprecated(since = "7.3.1", forRemoval = true)
     private long tokenValidity;
-    @Deprecated(since = "7.3.1", forRemoval = true)
     private boolean skipTokenValidityCheck;
     private boolean allowGroovyScriptsEvaluation;
 
