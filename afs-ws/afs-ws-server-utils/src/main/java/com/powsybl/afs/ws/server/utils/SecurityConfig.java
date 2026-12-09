@@ -55,7 +55,7 @@ public class SecurityConfig {
                     return new SecurityConfig(tokenValidity, skipTokenValidityCheck, allowGroovyScriptsEvaluation);
                 })
                 .orElseGet(() ->
-                        new SecurityConfig(DEFAULT_TOKEN_VALIDITY, DEFAULT_SKIP_TOKEN_VALIDITY_CHECK, DEFAULT_ALLOW_GROOVY_SCRIPTS_EVALUATION)
+                        new SecurityConfig(DEFAULT_ALLOW_GROOVY_SCRIPTS_EVALUATION)
                 );
     }
 
