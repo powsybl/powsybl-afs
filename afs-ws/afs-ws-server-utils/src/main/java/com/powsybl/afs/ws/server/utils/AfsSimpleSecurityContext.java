@@ -15,7 +15,10 @@ import java.util.Objects;
 
 /**
  * @author Paul Bui-Quang {@literal <paul.buiquang at rte-france.com>}
+ * @deprecated This class is only used by {@link JwtTokenNeededFilter} and will be removed soon.
  */
+@SuppressWarnings("removal")
+@Deprecated(since = "7.3.1", forRemoval = true)
 public class AfsSimpleSecurityContext implements SecurityContext {
 
     private final Principal user;

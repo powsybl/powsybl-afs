@@ -10,7 +10,9 @@ import com.powsybl.commons.net.UserProfile;
 
 /**
  * @author Ali Tahanout {@literal <ali.tahanout at rte-france.com>}
+ * @deprecated This class is not used and will be removed soon.
  */
+@Deprecated(since = "7.3.1", forRemoval = true)
 public interface UserAuthenticator {
 
     UserProfile check(String login, String password);
